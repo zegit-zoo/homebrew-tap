@@ -17,25 +17,25 @@ class Meerkat < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/zegit-zoo/meerkat/releases/download/v0.26.1/meerkat_0.26.1_darwin_arm64.tar.gz"
-      sha256 "2f8a54851a58d318cb862cc9cbf438b6c8bb1f408d4e8005360bff7c3e1b1bb5"
+      url "https://github.com/zegit-zoo/meerkat/releases/download/v0.26.2/meerkat_0.26.2_darwin_arm64.tar.gz"
+      sha256 "52aa1bc1f4b651babb9fec09bd63e93d7b46d8f6973aeef8f63fe837f8262e8c"
     end
 
     on_intel do
-      url "https://github.com/zegit-zoo/meerkat/releases/download/v0.26.1/meerkat_0.26.1_darwin_amd64.tar.gz"
-      sha256 "a6cd49269d7494269630a6f82009f1e4f8f399f6c2f319f9f2a31cd74bde25e3"
+      url "https://github.com/zegit-zoo/meerkat/releases/download/v0.26.2/meerkat_0.26.2_darwin_amd64.tar.gz"
+      sha256 "d5e329c0121fd5d711925068d862ace71334a8a30dfd0f290de709a566468313"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/zegit-zoo/meerkat/releases/download/v0.26.1/meerkat_0.26.1_linux_arm64.tar.gz"
-      sha256 "cdec5bc3c1e82c1900a0b225850a89228f9c1d7e7f6147a00ffc3c8ec86579da"
+      url "https://github.com/zegit-zoo/meerkat/releases/download/v0.26.2/meerkat_0.26.2_linux_arm64.tar.gz"
+      sha256 "1abd552f1640ebbff184b686041d7f5612e9c34e169f298f183a82e4365ba78c"
     end
 
     on_intel do
-      url "https://github.com/zegit-zoo/meerkat/releases/download/v0.26.1/meerkat_0.26.1_linux_amd64.tar.gz"
-      sha256 "430e3e7e4509a235252014b7e9d5bd1423619a782da36675519ab6ce981ee1d1"
+      url "https://github.com/zegit-zoo/meerkat/releases/download/v0.26.2/meerkat_0.26.2_linux_amd64.tar.gz"
+      sha256 "9292ffd666cfb9bbae0968e8989c5ff9de96d922d97d4c2429450e32c8e4c56c"
     end
   end
 
