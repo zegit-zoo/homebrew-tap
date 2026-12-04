@@ -31,7 +31,7 @@ jobs:
       # upstream. brew then tested the committed formula, and 0.13.0 passed
       # for the v0.15.0 bump (run 36685011538). It now runs on every run,
       # no-ops included, which costs about 20 s.
-      - uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7  # 2026.11.23.1
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022  # 2026.11.30.1
         id: brew
 
       # Checked out AFTER setup-homebrew, into the same (linked) directory:
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532  # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
 
       # Hard-fails if the release's checksums file doesn't verify against
       # meerkat's release workflow identity, so an unverified formula can
