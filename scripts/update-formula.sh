@@ -19,6 +19,11 @@
 # the gh CLI for resolving "latest".
 
 set -euo pipefail
+# Keep set -e in force inside command substitutions, so a failure in
+# sha_for (called as "$(sha_for ...)") aborts the script (shellcheck SC2311).
+# Needs bash >= 4.4; macOS /bin/bash 3.2 lacks the option, and there die()'s
+# explicit exit still propagates through the assignment.
+shopt -s inherit_errexit 2>/dev/null || true
 
 REPO="zegit-zoo/meerkat"
 IDENTITY_REGEXP='^https://github.com/zegit-zoo/meerkat/\.github/workflows/release\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$'
@@ -28,7 +33,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TAP_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 FORMULA="${TAP_ROOT}/Formula/meerkat.rb"
 
-die() {
+die()
+{
   printf 'error: %s\n' "$*" >&2
   exit 1
 }
@@ -97,10 +103,10 @@ done
 
 info "verifying ${CHECKSUMS} with cosign"
 if ! cosign verify-blob \
-   --certificate-identity-regexp "${IDENTITY_REGEXP}" \
-   --certificate-oidc-issuer "${OIDC_ISSUER}" \
-   --bundle "${WORKDIR}/${BUNDLE}" \
-   "${WORKDIR}/${CHECKSUMS}" >&2
+  --certificate-identity-regexp "${IDENTITY_REGEXP}" \
+  --certificate-oidc-issuer "${OIDC_ISSUER}" \
+  --bundle "${WORKDIR}/${BUNDLE}" \
+  "${WORKDIR}/${CHECKSUMS}" >&2
 then
   die "cosign verification FAILED for ${CHECKSUMS} — refusing to update the formula"
 fi
@@ -110,7 +116,8 @@ info "cosign verification OK"
 
 # Anchored so that neither the .sbom.json entries nor the separate
 # meerkat-bootstrap_* artifacts can be matched by accident.
-sha_for() {
+sha_for()
+{
   local os="$1" arch="$2" file line count
   file="meerkat_${VERSION}_${os}_${arch}.tar.gz"
   line="$(grep -E "^[0-9a-f]{64}  ${file}\$" "${WORKDIR}/${CHECKSUMS}" || true)"
